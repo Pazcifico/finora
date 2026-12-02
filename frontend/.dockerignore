@@ -1,0 +1,9 @@
+node_modules
+*.tsbuildinfo
+dist
+dist-portfolio
+coverage
+qa-artifacts
+.git
+.env
+.env.*

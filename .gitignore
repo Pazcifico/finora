@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Builds and coverage
+frontend/dist/
+frontend/dist-portfolio/
+backups/
+frontend/.vite/
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+backend/htmlcov/
+coverage/
+qa-artifacts/
+
+# Local credentials and database dumps
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.dump.sha256
+*.sql.gz
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

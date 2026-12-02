@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: finora_identity_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "finora_identity_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  integration:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FINORA_TEST_DATABASE_URL: postgresql+psycopg://postgres@postgres/finora_identity_test
+    volumes:
+      - ./backend/tests:/app/tests:ro
+      - ./backend/pyproject.toml:/app/pyproject.toml:ro
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+
+networks:
+  default:
+    internal: true
