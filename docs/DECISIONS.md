@@ -94,4 +94,4 @@ Keep process liveness independent of database availability. Compose readiness qu
 
 ## Stage 9 static portfolio and non-destructive restoration
 
-Use an independent Vite portfolio mode and prepare Cloudflare Pages as the future static host. Keep the alternative entry free of private routes and use CSP and build verification as independent safeguards. Restore PostgreSQL archives only to fresh database names and require explicit confirmation. Store compact request diagnostics using server-generated correlation IDs.
+Use an independent Vite portfolio mode and prepare a static host. Cloudflare Pages was considered during preparation. The published release uses Cloudflare Workers Static Assets. Keep the alternative entry free of private routes and use CSP and build verification as independent safeguards. Restore PostgreSQL archives only to fresh database names and require explicit confirmation. Store compact request diagnostics using server-generated correlation IDs.

@@ -89,7 +89,7 @@
 
 ## Completed: Stage 9 — Deployment & Portfolio Infrastructure
 
-- Build an independent, fictitious static portfolio edition and prepare Cloudflare Pages headers and routing.
+- Build an independent, fictitious static portfolio edition and prepare static hosting headers and routing.
 - Preserve the loopback Full Stack edition and verify its backup, recovery and request diagnostics.
 - Validate both artifacts locally. Public deployment requires separate owner authorization.
 
@@ -98,8 +98,8 @@
 - Extend Portuguese and English coverage as domain features ship.
 - Extend the established themes, locale controls, and currency formatting to domain workflows.
 
-## Completed locally: Stage 10 — International Portfolio & Release Preparation
+## Completed: Stage 10 — International Portfolio & Release Preparation
 
 - Prepare the English README, technical case study, screenshot gallery, video scripts, and drafts for Upwork, Fiverr and Contra.
 - Validate both builds and review the publication surface. Record Git author privacy, licensing and third-party notice decisions.
-- Public repository and static hosting remain pending owner authorization. The Stage 8 limitations and commercial readiness gates still apply. See the [publication checklist](docs/portfolio/PUBLICATION_CHECKLIST.md).
+- The public snapshot is on GitHub and the static demo runs on Cloudflare Workers Static Assets. The Stage 8 limitations and commercial readiness gates still apply. See the [publication checklist](docs/portfolio/PUBLICATION_CHECKLIST.md).

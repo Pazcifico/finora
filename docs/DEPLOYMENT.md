@@ -1,20 +1,24 @@
 # Deployment and local operations
 
-Finora has two release artifacts. The static portfolio demo is suitable for a future public presentation with fictitious data. Full Stack is a local Docker Compose application with authentication, PostgreSQL and optional Ollama. The commercial release gates are in [Production readiness](PRODUCTION_READINESS.md).
+Finora has two release artifacts. The static portfolio demo is publicly hosted and uses fictitious data. Full Stack is a local Docker Compose application with authentication, PostgreSQL and optional Ollama. The commercial release gates are in [Production readiness](PRODUCTION_READINESS.md).
 
-## Static hosting choice
+## Cloudflare Workers Static Assets
 
-| Option | Fit for this repository |
+The [public demo](https://finora.costacaio381.workers.dev) serves the portfolio artifact from the root of a Workers Static Assets deployment. The deployed settings are:
+
+| Setting | Value |
 | --- | --- |
-| Cloudflare Pages | Chosen for Stage 10 consideration. Serves a prebuilt static artifact, supports headers through `_headers`, and routes direct SPA requests to the root index when there is no root 404 file. |
-| Vercel | Technically viable with explicit SPA rewrites and equivalent header configuration. |
-| GitHub Pages | Suitable for static assets and a custom 404 page. Browser-history routing on a project subpath would need a different base/routing strategy or prebuilt route entries. |
+| Assets directory in the upload | `/` |
+| HTML handling | `auto-trailing-slash` |
+| Not found handling | `single-page-application` |
 
-See [Pages routing](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Pages headers](https://developers.cloudflare.com/pages/configuration/headers/), [Vercel rewrites](https://vercel.com/docs/routing/rewrites), and [GitHub Pages 404 behavior](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site).
+Build with `npm ci` and `npm run build:portfolio` from `frontend` on the pinned Node 22 version. Upload only the contents of `frontend/dist-portfolio`, with `index.html`, `_headers`, the bundle and third-party notices in their release layout. The portfolio entry runs with synthetic browser data and simulated assistant responses. It requires no backend, database, model endpoint or deployment secrets. The normal full-stack build writes to `frontend/dist`.
 
-Run `npm ci` and `npm run build:portfolio` from `frontend` with the repository's pinned Node 22 version. Deployable files are in `frontend/dist-portfolio`. Use a root-origin host. Build mode `portfolio` selects the static entry and has no API environment variable to configure. The normal `npm run build` writes to `frontend/dist` and accepts the existing Full Stack API base setting.
+The public origin was checked over HTTPS on 2026-12-02. The root and direct routes `/accounts` and `/assistant` returned the SPA with `Cache-Control: no-cache`. The referenced hashed JavaScript and CSS returned the expected MIME types and `public, max-age=31536000, immutable`. The logo and third-party notices also returned HTTP 200. The response policy includes CSP with `connect-src 'none'`, frame denial, nosniff, no referrer, and disabled camera, microphone and geolocation.
 
-The deployment was prepared locally. For Stage 10, after authorization, review the current provider terms and upload only the static artifact. Verify root and direct routes, the missing-asset 404, cache headers, CSP, reset behavior and zero private network calls on the final origin. Keep the prior validated artifact available for rollback. Hosting plans, transfer quotas, custom domains and DNS costs depend on the release date. No paid service, custom domain, hosted database or model inference is needed for the artifact itself.
+A direct request to `/assets/missing.js` returned the SPA HTML with HTTP 200 and matched the immutable asset header rule. This is a deployment caveat. Check actual asset URLs and MIME types during each rollout, and review the asset header scope and fallback policy before relying on 404 responses for missing resources. Keep the last validated artifact for rollback.
+
+[Workers SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) ? [Workers static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/)
 
 ## Full Stack on Docker Desktop
 
@@ -52,4 +56,4 @@ The release checks passed with 30 Pytest tests on isolated PostgreSQL, 29 Vitest
 
 The Chrome portfolio run verified direct routes, the localized not-found route, seeded transaction changes and reset, cash scenarios, example Intelligence answers, both themes and languages, mobile navigation and five widths (375, 768, 1024, 1440 and 1920 px). It recorded zero private network requests and zero console errors. The PostgreSQL drill used fictitious data and matched the original ledger count, exact sum, fingerprint, and Alembic revision after restoration. Existing targets and checksum mismatches were rejected.
 
-Dedicated image and secret scanners were unavailable locally. The reviewed scope includes package advisories, the repository signature check and the portfolio artifact check. Cloudflare-specific behavior still needs confirmation on the final origin during an authorized publication.
+Dedicated image and secret scanners were unavailable locally. The reviewed scope includes package advisories, the repository signature check and the portfolio artifact check.

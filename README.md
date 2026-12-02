@@ -2,9 +2,11 @@
 
 # Finora
 
+**[Live Demo](https://finora.costacaio381.workers.dev)**
+
 Finora is an independent portfolio project for cash management and financial planning. It brings day-to-day transactions, budgets, forecasts, and reports into one workspace for small-business owners, finance operators, and teams that manage separate organizations. It illustrates how a team can trace a change in cash from the dashboard to the underlying ledger.
 
-The application runs locally as a full stack. A separate static portfolio edition is prepared for public hosting and can be previewed locally today. Both showcase modes use fictitious data. Finora has no documented real customers.
+The application runs locally as a full stack. A separate static portfolio edition runs on Cloudflare Workers Static Assets and can also be previewed locally. Both showcase modes use fictitious data. Finora has no documented real customers.
 
 ![Finora cash dashboard in the light theme](docs/portfolio/screenshots/dashboard-light.jpg)
 
@@ -56,7 +58,7 @@ Open [the local application](http://localhost:5173) and create a test account an
 
 ### Standalone portfolio demo
 
-<!-- PUBLIC_DEMO_LINK -->
+[Open the public portfolio demo](https://finora.costacaio381.workers.dev)
 
 Use Node.js 22.23.5 and npm. From the repository root, run the following.
 
@@ -67,7 +69,7 @@ npm.cmd run build:portfolio
 npm.cmd exec vite preview -- --mode portfolio --host 127.0.0.1 --port 4189 --strictPort
 ```
 
-Open [the local portfolio preview](http://127.0.0.1:4189). It uses browser-local fictitious data and simulated operations, independently of FastAPI, PostgreSQL and Ollama. The upload artifact is `frontend/dist-portfolio`. [Demo scope](docs/PORTFOLIO_DEMO.md) · [Cloudflare instructions](docs/portfolio/PUBLICATION_CHECKLIST.md#cloudflare-pages)
+Open [the local portfolio preview](http://127.0.0.1:4189). It uses browser-local fictitious data and simulated operations, independently of FastAPI, PostgreSQL and Ollama. The upload artifact is `frontend/dist-portfolio`. [Demo scope](docs/PORTFOLIO_DEMO.md) · [Cloudflare instructions](docs/portfolio/PUBLICATION_CHECKLIST.md#cloudflare-workers-static-assets)
 
 ## Tests and observed performance
 

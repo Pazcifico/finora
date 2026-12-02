@@ -46,7 +46,7 @@ At 5,000 fictitious ledger rows in the documented local ASGI benchmark, dashboar
 
 ## Deployment strategy
 
-Docker Compose binds the local web and API to loopback and keeps the database on the internal network. GitHub Actions defines automated validation. Stage 9 exercised backup and restoration in isolation, including rejection of invalid archives and populated targets. The static bundle is prepared for a separately authorized Cloudflare Pages upload. [Deployment](../DEPLOYMENT.md) · [Recovery](../BACKUP_RESTORE.md) · [Publication](PUBLICATION_CHECKLIST.md)
+Docker Compose binds the local web and API to loopback and keeps the database on the internal network. GitHub Actions defines automated validation. Stage 9 exercised backup and restoration in isolation, including rejection of invalid archives and populated targets. The static bundle is published on Cloudflare Workers Static Assets. [Deployment](../DEPLOYMENT.md) · [Recovery](../BACKUP_RESTORE.md) · [Publication](PUBLICATION_CHECKLIST.md)
 
 ## Challenges and solutions
 
